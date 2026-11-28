@@ -1,6 +1,7 @@
 # Basic_Math
 Interactive Hindi Math Visualizer &amp; Learning Portal featuring Factor Tree, Square/Cube Roots, Trigonometry Value Finder, 1-20 Tables, 1-30 Squares &amp; Cubes, Important Formulas, LCM-HCF Calculator, and Quiz.
 # ∑ गणित विज़ुअलाइज़र (Ganit Visualizer)
+https://ashishkfrontend.github.io/Basic_Math/
 <img width="944" height="470" alt="Screenshot 2026-11-28 173348" src="https://github.com/user-attachments/assets/b60af585-f7a5-45ad-ab11-abe3609f39c2" />
 
 एक इंटरैक्टिव और पूरी तरह से रिस्पॉन्सिव हिंदी गणित लर्निंग वेब ऐप।
