@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<title>गणित विज़ुअलाइज़र — संपूर्ण गणित लर्निंग पोर्टल</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b1220;
+  --panel: #131e30;
+  --panel2: #1a2940;
+  --input-bg: #0b1525;
+  --border: #2c3d55;
+  --border-light: #3e5473;
+  --text: #f4f7fb;
+  --muted: #aab8ca;
+  --blue: #438cff;
+  --blue-glow: rgba(67, 140, 255, 0.25);
+  --green: #35c99a;
+  --gold: #ffc857;
+  --red: #ff6b6b;
+  --line: #63748d;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background: radial-gradient(ellipse at top, #172944 0%, #0b1220 58%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 14px 48px;
+}
+
+/* Top Header */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: clamp(20px, 4vw, 25px);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: -0.2px;
+}
+
+.brand span {
+  color: #72aaff;
+}
+
+.tag {
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(19, 30, 48, 0.75);
+  border: 1px solid #34465f;
+  border-radius: 30px;
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+/* Scrollable Navigation Tabs */
+.nav-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  margin-bottom: 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #34465f transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav-bar::-webkit-scrollbar {
+  height: 5px;
+}
+.nav-bar::-webkit-scrollbar-thumb {
+  background: #34465f;
+  border-radius: 10px;
+}
+
+.nav-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-btn:hover {
+  background: var(--panel2);
+  color: var(--text);
+  border-color: var(--border-light);
+}
+
+.nav-btn.active {
+  background: linear-gradient(135deg, #2d74eb, #438cff);
+  color: #ffffff;
+  border-color: #6ea6ff;
+  box-shadow: 0 6px 18px var(--blue-glow);
+}
+
+/* Module Sections */
+.module {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+
+.module.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(22px, 4.5vw, 34px);
+  margin: 0 0 6px;
+  line-height: 1.25;
+}
+
+.hero p {
+  color: var(--muted);
+  margin: 0;
+  font-size: clamp(14px, 2.5vw, 15px);
+}
+
+/* Layout Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.grid-equal {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.panel {
+  background: linear-gradient(165deg, #18263b 0%, #111c2d 100%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  min-width: 0;
+}
+
+.panel h2 {
+  font-size: 18px;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel h3 {
+  font-size: 15px;
+  margin: 14px 0 8px;
+  color: #dce7f7;
+}
+
+/* Form Elements & Buttons */
+label {
+  display: block;
+  color: #c7d4e5;
+  font-size: 14px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.inputrow {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+input[type="number"],
+input[type="text"],
+select {
+  min-width: 0;
+  flex: 1;
+  background: var(--input-bg);
+  border: 1px solid #3a4d68;
+  border-radius: 12px;
+  color: #ffffff;
+  padding: 12px 14px;
+  font-size: 17px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+  border-color: var(--blue);
+}
+
+button.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  font-size: 14px;
+  transition: transform 0.12s, background 0.2s;
+  white-space: nowrap;
+}
+
+button.btn:hover {
+  background: #357ef5;
+}
+
+button.btn:active {
+  transform: scale(0.97);
+}
+
+button.btn.secondary {
+  background: #23354e;
+  color: #e6efff;
+  border: 1px solid #3f5574;
+}
+
+button.btn.secondary:hover {
+  background: #2d4261;
+}
+
+button.btn.green {
+  background: #1f9d76;
+  color: #fff;
+}
+
+button.btn.sm {
+  padding: 7px 11px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.hint {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.error {
+  color: var(--red);
+  min-height: 20px;
+  font-size: 13px;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* Stat Boxes */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.stat {
+  background: #0d192a;
+  border: 1px solid #2b3d55;
+  border-radius: 14px;
+  padding: 12px;
+  min-width: 0;
+}
+
+.stat small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 19px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  color: #fff;
+}
+
+.stat.accent-blue strong { color: #79b2ff; }
+.stat.accent-green strong { color: var(--green); }
+.stat.accent-gold strong { color: var(--gold); }
+
+.info-box {
+  background: #0d192a;
+  border: 1px solid #2b3d55;
+  border-radius: 13px;
+  padding: 13px;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge.green { background: rgba(53, 201, 154, 0.16); color: var(--green); border: 1px solid rgba(53, 201, 154, 0.4); }
+.badge.gold { background: rgba(255, 200, 87, 0.16); color: var(--gold); border: 1px solid rgba(255, 200, 87, 0.4); }
+.badge.blue { background: rgba(67, 140, 255, 0.18); color: #85b8ff; border: 1px solid rgba(67, 140, 255, 0.4); }
+
+/* Factor Tree SVG Canvas */
+.vizhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.canvas {
+  margin-top: 12px;
+  min-height: 290px;
+  overflow: auto;
+  background: radial-gradient(ellipse at center, #14243a, #0c1727);
+  border: 1px solid #2a3d57;
+  border-radius: 16px;
+  padding: 18px 10px;
+}
+
+svg {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.edge { stroke: var(--line); stroke-width: 2.2; fill: none; }
+.node circle { fill: #172a43; stroke: #d4dfed; stroke-width: 2.2; }
+.node.prime circle { stroke: var(--blue); stroke-width: 3.5; fill: #102c50; }
+.node text { fill: #f5f8ff; font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+.node.prime text { fill: #bcd8ff; }
+
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 12px 2px 0;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+  background: #d4dfed;
+}
+.dot.blue { background: var(--blue); }
+
+/* Responsive Data Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #0d192a;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #1f3047;
+  white-space: nowrap;
+}
+
+th {
+  background: #16263d;
+  color: #a8c7f5;
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: rgba(67, 140, 255, 0.08);
+}
+
+td.highlight-val {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+td.green-val {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* Sub-tabs inside modules */
+.subtabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.subtab {
+  background: #142236;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 9px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.subtab.active {
+  background: var(--panel2);
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* Multiplication Table Selector */
+.num-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.num-pill {
+  background: #0e1a2c;
+  border: 1px solid #2e425e;
+  color: #dce7f7;
+  border-radius: 10px;
+  padding: 9px 4px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+}
+
+.num-pill.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: #7eb2ff;
+}
+
+.table-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.pahada-box {
+  background: #0d192a;
+  border: 1px solid #2b3d55;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.pahada-box h4 {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 15px;
+  border-bottom: 1px solid #23344d;
+  padding-bottom: 6px;
+}
+
+.pahada-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 2px;
+  font-size: 14.5px;
+  border-bottom: 1px dashed rgba(99, 116, 141, 0.2);
+}
+.pahada-row:last-child { border-bottom: none; }
+.pahada-row span:last-child { color: var(--green); font-weight: 700; }
+
+/* Formula Cards */
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.f-card {
+  background: #0d192a;
+  border: 1px solid #2b3d55;
+  border-radius: 15px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color 0.2s;
+}
+
+.f-card:hover {
+  border-color: #496791;
+}
+
+.f-cat {
+  font-size: 11px;
+  color: #82b4ff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.f-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #f4f7fb;
+  margin: 2px 0;
+}
+
+.f-math {
+  background: #14243b;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+  font-family: "Cambria Math", "Noto Sans Devanagari", monospace, sans-serif;
+}
+
+.f-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.f-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Quiz Styling */
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.quiz-opt {
+  background: #0e1a2c;
+  border: 1px solid #334866;
+  color: #f4f7fb;
+  border-radius: 13px;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+}
+
+.quiz-opt:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: #162842;
+}
+
+.quiz-opt.correct {
+  background: rgba(53, 201, 154, 0.22);
+  border-color: var(--green);
+  color: #8cf5d3;
+}
+
+.quiz-opt.wrong {
+  background: rgba(255, 107, 107, 0.2);
+  border-color: var(--red);
+  color: #ffb3b3;
+}
+
+/* Toast Message Box (No alert()) */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #1c314e;
+  color: #ffffff;
+  border: 1px solid var(--green);
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(15px);
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer {
+  text-align: center;
+  color: #8192a9;
+  font-size: 12.5px;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(52, 70, 95, 0.45);
+}
+
+/* Responsive Media Queries */
+@media (max-width: 820px) {
+  .grid-2, .grid-equal {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    padding: 14px 10px 36px;
+  }
+  .panel {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .num-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .stat strong {
+    font-size: 16px;
+  }
+  .inputrow {
+    flex-wrap: wrap;
+  }
+  .inputrow input {
+    width: 100%;
+    flex: 1 1 180px;
+  }
+  .inputrow button.btn {
+    flex: 1 1 auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- Header -->
+  <header class="top">
+    <div class="brand">∑ <span>गणित</span> विज़ुअलाइज़र</div>
+    <div class="tag">सीखें • देखें • अभ्यास करें</div>
+  </header>
+
+  <!-- Scrollable Navigation Tabs -->
+  <nav class="nav-bar" aria-label="गणित टूल्स मेनू">
+    <button class="nav-btn active" data-tab="tab-tree">🌳 गुणनखंड वृक्ष</button>
+    <button class="nav-btn" data-tab="tab-roots">√ वर्गमूल व घनमूल</button>
+    <button class="nav-btn" data-tab="tab-trig">📐 त्रिकोणमिति</button>
+    <button class="nav-btn" data-tab="tab-tables">📊 पहाड़े, वर्ग व घन</button>
+    <button class="nav-btn" data-tab="tab-formulas">📘 महत्वपूर्ण सूत्र</button>
+    <button class="nav-btn" data-tab="tab-tools">⚡ ल.स.-म.स. व क्विज़</button>
+  </nav>
+
+  <!-- =========================================================
+       MODULE 1: FACTOR TREE (गुणनखंड वृक्ष)
+       ========================================================= -->
+  <main id="tab-tree" class="module active">
+    <section class="hero">
+      <h1>गुणनखंड वृक्ष (Factor Tree)</h1>
+      <p>कोई भी संख्या लिखें और उसके अभाज्य गुणनखंडों को इंटरैक्टिव चित्र में समझें।</p>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <label for="ft-number">अपनी संख्या दर्ज करें</label>
+        <div class="inputrow">
+          <input id="ft-number" type="number" min="2" max="1000000" value="200" inputmode="numeric">
+          <button class="btn" id="ft-go">दिखाएँ</button>
+        </div>
+        <div class="quick">
+          <button class="btn secondary sm" data-n="200">200</button>
+          <button class="btn secondary sm" data-n="360">360</button>
+          <button class="btn secondary sm" data-n="144">144</button>
+          <button class="btn secondary sm" data-n="1024">1024</button>
+          <button class="btn secondary sm" data-n="prime">अभाज्य (97)</button>
+        </div>
+        <div class="hint">2 से 10,00,000 तक की पूर्ण संख्या डालें। नीले गोले अभाज्य संख्याएँ (Prime Numbers) हैं।</div>
+        <div class="error" id="ft-error"></div>
+
+        <div class="stats-grid">
+          <div class="stat accent-blue">
+            <small>कुल अभाज्य गुणनखंड</small>
+            <strong id="ft-count">5</strong>
+          </div>
+          <div class="stat accent-green">
+            <small>अलग-अलग अभाज्य संख्याएँ</small>
+            <strong id="ft-unique">2, 5</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="vizhead">
+          <h2>आपका Factor Tree</h2>
+          <div class="actions">
+            <button class="btn secondary sm" id="ft-animate">▶ स्टेप दिखाएँ</button>
+            <button class="btn secondary sm" id="ft-reset">↺ रीसेट</button>
+          </div>
+        </div>
+        <div class="canvas" id="ft-canvas" aria-label="गुणनखंड वृक्ष"></div>
+        <div class="legend">
+          <span><i class="dot"></i> संयुक्त संख्या (Composite)</span>
+          <span><i class="dot blue"></i> अभाज्य संख्या (Prime)</span>
+        </div>
+        <h3>अंतिम अभाज्य गुणनखंड</h3>
+        <div class="info-box" id="ft-factor" style="font-size:18px;font-weight:700;color:var(--gold);">200 = 2 × 2 × 2 × 5 × 5</div>
+        <div class="hint" id="ft-explain">किसी संयुक्त संख्या को छोटे गुणनखंडों में बाँटते रहें। जब सभी पत्तियाँ अभाज्य संख्या बन जाएँ, तब प्रक्रिया पूरी होती है।</div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       MODULE 2: SQUARE & CUBE ROOT (वर्गमूल व घनमूल)
+       ========================================================= -->
+  <section id="tab-roots" class="module">
+    <section class="hero">
+      <h1>वर्गमूल (√) व घनमूल (∛) कैलकुलेटर</h1>
+      <p>किसी भी संख्या का वर्ग, घन, वर्गमूल और घनमूल निकालें — साथ ही अभाज्य गुणनखंड जोड़े बनाने की विधि भी देखें।</p>
+    </section>
+
+    <div class="grid-2">
+      <div class="panel">
+        <label for="rt-input">संख्या दर्ज करें (पूर्णांक, दशमलव या ऋणात्मक)</label>
+        <div class="inputrow">
+          <input id="rt-input" type="number" step="any" value="144" placeholder="जैसे: 144, 216, 72, -27">
+          <button class="btn" id="rt-calc">गणना करें</button>
+        </div>
+        <div class="quick">
+          <button class="btn secondary sm rt-chip" data-val="144">144</button>
+          <button class="btn secondary sm rt-chip" data-val="216">216</button>
+          <button class="btn secondary sm rt-chip" data-val="72">72</button>
+          <button class="btn secondary sm rt-chip" data-val="625">625</button>
+          <button class="btn secondary sm rt-chip" data-val="-27">-27</button>
+          <button class="btn secondary sm rt-chip" data-val="12.25">12.25</button>
+        </div>
+        <div class="error" id="rt-error"></div>
+
+        <div class="stats-grid">
+          <div class="stat accent-blue">
+            <small>वर्ग (n²)</small>
+            <strong id="rt-sq">20,736</strong>
+          </div>
+          <div class="stat accent-gold">
+            <small>घन (n³)</small>
+            <strong id="rt-cb">29,85,984</strong>
+          </div>
+          <div class="stat accent-green">
+            <small>वर्गमूल (√n)</small>
+            <strong id="rt-sqrt">12</strong>
+          </div>
+          <div class="stat accent-green">
+            <small>घनमूल (∛n)</small>
+            <strong id="rt-cbrt">5.2415</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>अभाज्य गुणनखंड विधि से विश्लेषण</h2>
+        <div id="rt-analysis" class="info-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULE 3: TRIGONOMETRY (त्रिकोणमिति)
+       ========================================================= -->
+  <section id="tab-trig" class="module">
+    <section class="hero">
+      <h1>त्रिकोणमिति मान (Trigonometry Finder)</h1>
+      <p>किसी भी कोण (Degree) के लिए सभी 6 त्रिकोणमितीय अनुपातों के सटीक भिन्न/करणी रूप और दशमलव मान जानें।</p>
+    </section>
+
+    <div class="grid-2">
+      <div class="panel">
+        <label for="trig-deg">कोण दर्ज करें (डिग्री θ में)</label>
+        <div class="inputrow">
+          <input id="trig-deg" type="number" step="any" value="30" placeholder="जैसे: 30, 45, 60, 120">
+          <button class="btn" id="trig-calc">मान निकालें</button>
+        </div>
+        <div class="quick">
+          <button class="btn secondary sm trig-chip" data-deg="0">0°</button>
+          <button class="btn secondary sm trig-chip" data-deg="30">30°</button>
+          <button class="btn secondary sm trig-chip" data-deg="45">45°</button>
+          <button class="btn secondary sm trig-chip" data-deg="60">60°</button>
+          <button class="btn secondary sm trig-chip" data-deg="90">90°</button>
+          <button class="btn secondary sm trig-chip" data-deg="120">120°</button>
+          <button class="btn secondary sm trig-chip" data-deg="135">135°</button>
+          <button class="btn secondary sm trig-chip" data-deg="180">180°</button>
+          <button class="btn secondary sm trig-chip" data-deg="270">270°</button>
+          <button class="btn secondary sm trig-chip" data-deg="360">360°</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat accent-blue">
+            <small>रेडियन (Radian)</small>
+            <strong id="trig-rad">π/6 (0.5236)</strong>
+          </div>
+          <div class="stat accent-gold">
+            <small>चतुर्थांश (Quadrant)</small>
+            <strong id="trig-quad">प्रथम (I)</strong>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>अनुपात</th>
+                <th>सटीक मान (Exact)</th>
+                <th>दशमलव मान</th>
+              </tr>
+            </thead>
+            <tbody id="trig-results-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>मानक त्रिकोणमिति सारणी (0° – 90°)</h2>
+        <p class="hint" style="margin-top:0;">परीक्षाओं के लिए सबसे महत्वपूर्ण मानक कोणों की तालिका:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>कोण (θ)</th>
+                <th>0°</th>
+                <th>30°</th>
+                <th>45°</th>
+                <th>60°</th>
+                <th>90°</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>sin θ</strong></td>
+                <td>0</td>
+                <td class="highlight-val">1/2</td>
+                <td class="highlight-val">1/√2</td>
+                <td class="highlight-val">√3/2</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><strong>cos θ</strong></td>
+                <td>1</td>
+                <td class="highlight-val">√3/2</td>
+                <td class="highlight-val">1/√2</td>
+                <td class="highlight-val">1/2</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td><strong>tan θ</strong></td>
+                <td>0</td>
+                <td class="green-val">1/√3</td>
+                <td class="green-val">1</td>
+                <td class="green-val">√3</td>
+                <td>∞ (अपरिभाषित)</td>
+              </tr>
+              <tr>
+                <td><strong>cosec θ</strong></td>
+                <td>∞</td>
+                <td>2</td>
+                <td>√2</td>
+                <td>2/√3</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><strong>sec θ</strong></td>
+                <td>1</td>
+                <td>2/√3</td>
+                <td>√2</td>
+                <td>2</td>
+                <td>∞</td>
+              </tr>
+              <tr>
+                <td><strong>cot θ</strong></td>
+                <td>∞</td>
+                <td>√3</td>
+                <td>1</td>
+                <td>1/√3</td>
+                <td>0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info-box" style="margin-top:14px;font-size:13.5px;">
+          <strong>याद रखने की आसान ट्रिक:</strong><br>
+          • <strong>sin θ</strong> के मान 0° से 90° तक बढ़ते हैं: √(0/4), √(1/4), √(2/4), √(3/4), √(4/4)<br>
+          • <strong>cos θ</strong> के मान ठीक इसके उल्टे क्रम में होते हैं।<br>
+          • <strong>tan θ = sin θ / cos θ</strong> होता है।
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULE 4: TABLES 1-20, SQUARES 1-30, CUBES 1-30
+       ========================================================= -->
+  <section id="tab-tables" class="module">
+    <section class="hero">
+      <h1>पहाड़े (1–20), वर्ग (1–30) और घन (1–30)</h1>
+      <p>तेज़ गणना के लिए 1 से 20 तक के पहाड़े तथा 1 से 30 तक के वर्ग, वर्गमूल, घन और घनमूल एक ही जगह।</p>
+    </section>
+
+    <div class="subtabs">
+      <button class="subtab active" data-sub="sub-pahada">🔢 1 से 20 पहाड़े</button>
+      <button class="subtab" data-sub="sub-squares">² 1 से 30 वर्ग व वर्गमूल</button>
+      <button class="subtab" data-sub="sub-cubes">³ 1 से 30 घन व घनमूल</button>
+    </div>
+
+    <!-- Sub-view 1: 1-20 Pahada -->
+    <div id="sub-pahada" class="sub-panel">
+      <div class="panel">
+        <div class="vizhead" style="margin-bottom:12px;">
+          <h2>पहाड़ा चुनें (1 से 20)</h2>
+          <button class="btn secondary sm" id="toggle-all-tables">सभी 1–20 पहाड़े एक साथ देखें</button>
+        </div>
+        <div class="num-grid" id="pahada-selector"></div>
+        <div id="pahada-display"></div>
+      </div>
+    </div>
+
+    <!-- Sub-view 2: 1-30 Squares & Square Roots -->
+    <div id="sub-squares" class="sub-panel" style="display:none;">
+      <div class="panel">
+        <div class="vizhead">
+          <h2>1 से 30 तक वर्ग (n²) और वर्गमूल (√n)</h2>
+          <input type="text" id="sq-search" placeholder="संख्या खोजें (जैसे 17 या 289)..." style="max-width:260px;padding:9px 12px;font-size:14px;">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>संख्या (n)</th>
+                <th>वर्ग (n²)</th>
+                <th>पूर्ण वर्ग का वर्गमूल (√n²)</th>
+                <th>संख्या का वर्गमूल (√n)</th>
+              </tr>
+            </thead>
+            <tbody id="sq-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-view 3: 1-30 Cubes & Cube Roots -->
+    <div id="sub-cubes" class="sub-panel" style="display:none;">
+      <div class="panel">
+        <div class="vizhead">
+          <h2>1 से 30 तक घन (n³) और घनमूल (∛n)</h2>
+          <input type="text" id="cb-search" placeholder="संख्या खोजें (जैसे 12 या 1728)..." style="max-width:260px;padding:9px 12px;font-size:14px;">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>संख्या (n)</th>
+                <th>घन (n³)</th>
+                <th>पूर्ण घन का घनमूल (∛n³)</th>
+                <th>संख्या का घनमूल (∛n)</th>
+              </tr>
+            </thead>
+            <tbody id="cb-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULE 5: IMPORTANT FORMULAS (महत्वपूर्ण सूत्र)
+       ========================================================= -->
+  <section id="tab-formulas" class="module">
+    <section class="hero">
+      <h1>महत्वपूर्ण गणितीय सूत्र (Important Formulas)</h1>
+      <p>बीजगणित, क्षेत्रमिति, त्रिकोणमिति, प्रतिशत, ब्याज और चाल-दूरी के ज़रूरी सूत्र — एक क्लिक में कॉपी करें।</p>
+    </section>
+
+    <div class="panel">
+      <div class="inputrow" style="margin-bottom:12px;">
+        <input type="text" id="formula-search" placeholder="सूत्र खोजें (जैसे: वृत्त, बेलन, (a+b)², ब्याज, sin)...">
+      </div>
+      <div class="subtabs" id="formula-cats" style="margin-bottom:6px;">
+        <button class="subtab active" data-cat="all">सभी सूत्र</button>
+        <button class="subtab" data-cat="बीजगणित">बीजगणित</button>
+        <button class="subtab" data-cat="क्षेत्रमिति">क्षेत्रमिति (2D व 3D)</button>
+        <button class="subtab" data-cat="त्रिकोणमिति">त्रिकोणमिति</button>
+        <button class="subtab" data-cat="प्रतिशत व ब्याज">प्रतिशत, लाभ-हानि व ब्याज</button>
+        <button class="subtab" data-cat="औसत व चाल">औसत व चाल-दूरी</button>
+      </div>
+      <div class="formula-grid" id="formula-list"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODULE 6: EXTRA TOOLS (LCM/HCF & PRACTICE QUIZ)
+       ========================================================= -->
+  <section id="tab-tools" class="module">
+    <section class="hero">
+      <h1>स्मार्ट गणित टूल्स व अभ्यास क्विज़</h1>
+      <p>लघुत्तम समापवर्त्य (LCM) व महत्तम समापवर्तक (HCF) निकालें और क्विज़ से अपनी तैयारी जाँचें।</p>
+    </section>
+
+    <div class="grid-equal">
+      <!-- LCM & HCF Tool -->
+      <div class="panel">
+        <h2>🧮 ल.स. (LCM) और म.स. (HCF) कैलकुलेटर</h2>
+        <p class="hint" style="margin-top:0;">2 या 3 संख्याएँ दर्ज करें (तीसरी संख्या वैकल्पिक है):</p>
+        <div class="inputrow" style="margin-bottom:10px;">
+          <input type="number" id="lcm-n1" min="1" max="100000" value="24" placeholder="पहली संख्या">
+          <input type="number" id="lcm-n2" min="1" max="100000" value="36" placeholder="दूसरी संख्या">
+          <input type="number" id="lcm-n3" min="1" max="100000" value="48" placeholder="तीसरी (वैकल्पिक)">
+        </div>
+        <button class="btn" id="lcm-calc" style="width:100%;">LCM और HCF निकालें</button>
+        <div class="error" id="lcm-error"></div>
+
+        <div class="stats-grid">
+          <div class="stat accent-gold">
+            <small>ल.स. (LCM)</small>
+            <strong id="lcm-res">144</strong>
+          </div>
+          <div class="stat accent-green">
+            <small>म.स. (HCF / GCD)</small>
+            <strong id="hcf-res">12</strong>
+          </div>
+        </div>
+        <h3>अभाज्य गुणनखंड विवरण</h3>
+        <div class="info-box" id="lcm-steps" style="font-size:14px;"></div>
+      </div>
+
+      <!-- Interactive Practice Quiz -->
+      <div class="panel">
+        <div class="vizhead">
+          <h2>🎯 त्वरित अभ्यास क्विज़</h2>
+          <span class="badge blue" id="quiz-score">स्कोर: 0 / 0</span>
+        </div>
+        <p class="hint" style="margin-top:4px;">वर्ग, घन, पहाड़े, त्रिकोणमिति और गुणनखंड पर आधारित प्रश्न:</p>
+        <div class="info-box" id="quiz-question" style="font-size:17px;font-weight:700;color:#fff;margin-top:10px;">
+          प्रश्न लोड हो रहा है...
+        </div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div id="quiz-feedback" class="info-box" style="display:none;font-size:14px;margin-bottom:10px;"></div>
+        <button class="btn green" id="quiz-next" style="width:100%;">अगला प्रश्न ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    गणित विज़ुअलाइज़र — छात्रों और शिक्षकों के लिए मोबाइल व कंप्यूटर पर 100% रिस्पॉन्सिव गणित पोर्टल।
+  </footer>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Helper Selector & Toast Notification
+const $ = id => document.getElementById(id);
+let toastTimer = null;
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// =========================================================
+// NAVIGATION TABS LOGIC
+// =========================================================
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+    btn.classList.add('active');
+    const target = $(btn.dataset.tab);
+    if (target) target.classList.add('active');
+  });
+});
+
+// =========================================================
+// MODULE 1: FACTOR TREE (गुणनखंड वृक्ष)
+// =========================================================
+let ftCurrent = 200, ftAnimTimer = null;
+
+function isPrime(n) {
+  if (n < 2) return false;
+  if (n % 2 === 0) return n === 2;
+  for (let i = 3; i * i <= n; i += 2) {
+    if (n % i === 0) return false;
+  }
+  return true;
+}
+
+function getPrimeFactorsList(n) {
+  const factors = [];
+  let temp = n;
+  while (temp % 2 === 0) {
+    factors.push(2);
+    temp /= 2;
+  }
+  for (let d = 3; d * d <= temp; d += 2) {
+    while (temp % d === 0) {
+      factors.push(d);
+      temp /= d;
+    }
+  }
+  if (temp > 1) factors.push(temp);
+  return factors;
+}
+
+function ftSplit(n) {
+  if (isPrime(n)) return null;
+  if (n === 200) return [4, 50];
+  for (let d = 2; d * d <= n; d++) {
+    if (n % d === 0) return [d, n / d];
+  }
+  return null;
+}
+
+function ftBuild(n, depth = 0) {
+  const node = { v: n, prime: isPrime(n), depth, children: [] };
+  const pair = ftSplit(n);
+  if (pair) {
+    node.children = [ftBuild(pair[0], depth + 1), ftBuild(pair[1], depth + 1)];
+  }
+  return node;
+}
+
+function ftLeaves(node, out = []) {
+  if (!node.children.length) out.push(node.v);
+  else node.children.forEach(c => ftLeaves(c, out));
+  return out;
+}
+
+function ftMaxDepth(n) {
+  return n.children.length ? 1 + Math.max(...n.children.map(ftMaxDepth)) : 0;
+}
+
+function ftLayout(root) {
+  let x = 0;
+  const gap = 74, levelH = 108;
+  function place(n, d) {
+    if (!n.children.length) {
+      n.x = x * gap + 42;
+      x++;
+    } else {
+      n.children.forEach(c => place(c, d + 1));
+      n.x = (n.children[0].x + n.children[1].x) / 2;
+    }
+    n.y = 46 + d * levelH;
+  }
+  place(root, 0);
+  return {
+    width: Math.max(120, x * gap + 12),
+    height: (ftMaxDepth(root) + 1) * levelH + 16
+  };
+}
+
+function ftDraw() {
+  const root = ftBuild(ftCurrent);
+  const dim = ftLayout(root);
+  const all = [];
+  (function collect(n) {
+    all.push(n);
+    n.children.forEach(collect);
+  })(root);
+
+  let svg = `<svg viewBox="0 0 ${dim.width} ${dim.height}" width="${dim.width}" height="${dim.height}" role="img" aria-label="${ftCurrent} का गुणनखंड वृक्ष">`;
+  function lines(n) {
+    n.children.forEach(c => {
+      svg += `<line class="edge" x1="${n.x}" y1="${n.y + 23}" x2="${c.x}" y2="${c.y - 23}"/>`;
+      lines(c);
+    });
+  }
+  lines(root);
+  all.forEach(n => {
+    svg += `<g class="node ${n.prime ? 'prime' : ''}"><circle cx="${n.x}" cy="${n.y}" r="23"/><text x="${n.x}" y="${n.y + 1}">${n.v}</text></g>`;
+  });
+  svg += '</svg>';
+  $('ft-canvas').innerHTML = svg;
+
+  const fs = ftLeaves(root);
+  const sorted = [...fs].sort((a, b) => a - b);
+  $('ft-count').textContent = fs.length;
+  $('ft-unique').textContent = [...new Set(sorted)].join(', ');
+  $('ft-factor').textContent = `${ftCurrent} = ${sorted.join(' × ')}`;
+  $('ft-explain').textContent = `${ftCurrent} को अभाज्य गुणनखंडों में बाँटने पर ${sorted.join(' × ')} मिलता है। सभी नीले अंतिम गोले अभाज्य संख्याएँ हैं।`;
+}
+
+function ftStopAnim() {
+  if (ftAnimTimer) {
+    clearInterval(ftAnimTimer);
+    ftAnimTimer = null;
+  }
+}
+
+function ftRun() {
+  const n = Number($('ft-number').value);
+  $('ft-error').textContent = '';
+  if (!Number.isInteger(n) || n < 2 || n > 1000000) {
+    $('ft-error').textContent = 'कृपया 2 से 10,00,000 के बीच पूर्ण संख्या लिखें।';
+    return;
+  }
+  ftCurrent = n;
+  ftStopAnim();
+  ftDraw();
+}
+
+$('ft-go').addEventListener('click', ftRun);
+$('ft-number').addEventListener('keydown', e => { if (e.key === 'Enter') ftRun(); });
+document.querySelectorAll('[data-n]').forEach(b => {
+  b.addEventListener('click', () => {
+    $('ft-number').value = b.dataset.n === 'prime' ? 97 : b.dataset.n;
+    ftRun();
+  });
+});
+$('ft-reset').addEventListener('click', () => {
+  $('ft-number').value = 200;
+  ftRun();
+});
+$('ft-animate').addEventListener('click', () => {
+  ftStopAnim();
+  const svg = $('ft-canvas').querySelector('svg');
+  if (!svg) return;
+  const groups = [...svg.querySelectorAll('.node')];
+  groups.forEach(g => g.style.opacity = '0.12');
+  let i = 0;
+  ftAnimTimer = setInterval(() => {
+    if (i > 0) groups[i - 1].style.opacity = '1';
+    if (i < groups.length) {
+      groups[i].style.transition = 'opacity .35s';
+      groups[i].style.opacity = '1';
+      i++;
+    } else {
+      ftStopAnim();
+      groups.forEach(g => g.style.opacity = '1');
+    }
+  }, 420);
+});
+ftDraw();
+
+// =========================================================
+// MODULE 2: SQUARE & CUBE ROOT CALCULATOR
+// =========================================================
+function formatNum(num) {
+  if (!Number.isFinite(num)) return 'अपरिभाषित';
+  if (Number.isInteger(num)) return num.toLocaleString('en-IN');
+  return Number(num.toFixed(4)).toString();
+}
+
+function calculateRoots() {
+  const raw = $('rt-input').value.trim();
+  $('rt-error').textContent = '';
+  if (raw === '' || isNaN(Number(raw))) {
+    $('rt-error').textContent = 'कृपया एक मान्य संख्या दर्ज करें।';
+    return;
+  }
+  const n = Number(raw);
+  if (Math.abs(n) > 1e9) {
+    $('rt-error').textContent = 'कृपया 100 करोड़ (10⁹) से छोटी संख्या दर्ज करें।';
+    return;
+  }
+
+  const sq = n * n;
+  const cb = n * n * n;
+  const sqrtVal = n >= 0 ? Math.sqrt(n) : null;
+  const cbrtVal = Math.cbrt(n);
+
+  $('rt-sq').textContent = formatNum(sq);
+  $('rt-cb').textContent = formatNum(cb);
+  $('rt-sqrt').textContent = n >= 0 ? formatNum(sqrtVal) : 'काल्पनिक (ऋणात्मक)';
+  $('rt-cbrt').textContent = formatNum(cbrtVal);
+
+  // Detailed Hindi Prime Factorization Pairing Analysis
+  const box = $('rt-analysis');
+  if (n < 0) {
+    const absN = Math.abs(n);
+    box.innerHTML = `
+      <p><span class="badge gold">ऋणात्मक संख्या (${n})</span></p>
+      <p>• <strong>वर्गमूल:</strong> वास्तविक संख्याओं में ऋणात्मक संख्या (${n}) का वर्गमूल परिभाषित नहीं होता (यह काल्पनिक संख्या <em>${formatNum(Math.sqrt(absN))}i</em> होती है)।</p>
+      <p>• <strong>घनमूल:</strong> ऋणात्मक संख्या का घनमूल हमेशा ऋणात्मक होता है, क्योंकि (${formatNum(cbrtVal)})³ = ${n}।</p>
+    `;
+    return;
+  }
+
+  if (!Number.isInteger(n) || n < 2 || n > 10000000) {
+    box.innerHTML = `
+      <p><span class="badge blue">दशमलव / विशेष संख्या (${n})</span></p>
+      <p>• <strong>वर्ग:</strong> ${n} × ${n} = <strong>${formatNum(sq)}</strong></p>
+      <p>• <strong>घन:</strong> ${n} × ${n} × ${n} = <strong>${formatNum(cb)}</strong></p>
+      <p>• <strong>वर्गमूल (√${n}):</strong> <strong>${formatNum(sqrtVal)}</strong></p>
+      <p>• <strong>घनमूल (∛${n}):</strong> <strong>${formatNum(cbrtVal)}</strong></p>
+    `;
+    return;
+  }
+
+  const factors = getPrimeFactorsList(n);
+  const counts = {};
+  factors.forEach(f => counts[f] = (counts[f] || 0) + 1);
+
+  // Square pairing analysis
+  let sqPairs = [], sqUnpaired = 1;
+  Object.entries(counts).forEach(([p, c]) => {
+    const prime = Number(p);
+    const pairs = Math.floor(c / 2);
+    for (let i = 0; i < pairs; i++) sqPairs.push(prime);
+    if (c % 2 !== 0) sqUnpaired *= prime;
+  });
+
+  // Cube triplet analysis
+  let cbTriplets = [], cbRem = 0, cbMulNeeded = 1, cbDivNeeded = 1;
+  Object.entries(counts).forEach(([p, c]) => {
+    const prime = Number(p);
+    const trips = Math.floor(c / 3);
+    for (let i = 0; i < trips; i++) cbTriplets.push(prime);
+    const rem = c % 3;
+    if (rem !== 0) {
+      cbRem++;
+      cbDivNeeded *= Math.pow(prime, rem);
+      cbMulNeeded *= Math.pow(prime, 3 - rem);
+    }
+  });
+
+  const isPerfectSq = sqUnpaired === 1;
+  const isPerfectCb = cbRem === 0;
+
+  let html = `
+    <div style="margin-bottom:10px;">
+      <strong>अभाज्य गुणनखंड:</strong> ${n} = <span style="color:var(--gold);font-weight:700;">${factors.join(' × ')}</span>
+    </div>
+    <div style="margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #253750;">
+      ${isPerfectSq
+        ? `<span class="badge green">✓ पूर्ण वर्ग संख्या (Perfect Square)</span><br>
+           2-2 के जोड़े बनाने पर: <strong>(${sqPairs.join(' × ')})²</strong><br>
+           इसलिए, <strong>√${n} = ${sqPairs.join(' × ')} = ${Math.sqrt(n)}</strong>`
+        : `<span class="badge gold">✕ पूर्ण वर्ग नहीं है</span><br>
+           जोड़े बनने के बाद शेष अभाज्य गुणनखंड का गुणनफल <strong>${sqUnpaired}</strong> बचता है।<br>
+           • <strong>√${n} ≈ ${formatNum(sqrtVal)}</strong> (सरल रूप: ${sqPairs.length ? sqPairs.reduce((a,b)=>a*b,1) : ''}√${sqUnpaired})<br>
+           • इसे पूर्ण वर्ग बनाने के लिए <strong>${sqUnpaired}</strong> से गुणा या भाग करें।`
+      }
+    </div>
+    <div>
+      ${isPerfectCb
+        ? `<span class="badge green">✓ पूर्ण घन संख्या (Perfect Cube)</span><br>
+           3-3 के समूह (त्रिक) बनाने पर: <strong>(${cbTriplets.join(' × ')})³</strong><br>
+           इसलिए, <strong>∛${n} = ${cbTriplets.join(' × ')} = ${Math.round(cbrtVal)}</strong>`
+        : `<span class="badge gold">✕ पूर्ण घन नहीं है</span><br>
+           • <strong>∛${n} ≈ ${formatNum(cbrtVal)}</strong><br>
+           • इसे पूर्ण घन बनाने के लिए सबसे छोटी संख्या <strong>${cbMulNeeded}</strong> से गुणा करें (या <strong>${cbDivNeeded}</strong> से भाग दें)।`
+      }
+    </div>
+  `;
+  box.innerHTML = html;
+}
+
+$('rt-calc').addEventListener('click', calculateRoots);
+$('rt-input').addEventListener('keydown', e => { if (e.key === 'Enter') calculateRoots(); });
+document.querySelectorAll('.rt-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $('rt-input').value = btn.dataset.val;
+    calculateRoots();
+  });
+});
+calculateRoots();
+
+// =========================================================
+// MODULE 3: TRIGONOMETRY FINDER
+// =========================================================
+const EXACT_TRIG_MAP = {
+  0:   { sin: '0',     cos: '1',     tan: '0',     csc: '∞',     sec: '1',     cot: '∞' },
+  30:  { sin: '1/2',   cos: '√3/2',  tan: '1/√3',  csc: '2',     sec: '2/√3',  cot: '√3' },
+  45:  { sin: '1/√2',  cos: '1/√2',  tan: '1',     csc: '√2',    sec: '√2',    cot: '1' },
+  60:  { sin: '√3/2',  cos: '1/2',   tan: '√3',    csc: '2/√3',  sec: '2',     cot: '1/√3' },
+  90:  { sin: '1',     cos: '0',     tan: '∞',     csc: '1',     sec: '∞',     cot: '0' },
+  120: { sin: '√3/2',  cos: '-1/2',  tan: '-√3',   csc: '2/√3',  sec: '-2',    cot: '-1/√3' },
+  135: { sin: '1/√2',  cos: '-1/√2', tan: '-1',    csc: '√2',    sec: '-√2',   cot: '-1' },
+  150: { sin: '1/2',   cos: '-√3/2', tan: '-1/√3', csc: '2',     sec: '-2/√3', cot: '-√3' },
+  180: { sin: '0',     cos: '-1',    tan: '0',     csc: '∞',     sec: '-1',    cot: '∞' },
+  210: { sin: '-1/2',  cos: '-√3/2', tan: '1/√3',  csc: '-2',    sec: '-2/√3', cot: '√3' },
+  225: { sin: '-1/√2', cos: '-1/√2', tan: '1',     csc: '-√2',   sec: '-√2',   cot: '1' },
+  240: { sin: '-√3/2', cos: '-1/2',  tan: '√3',    csc: '-2/√3', sec: '-2',    cot: '1/√3' },
+  270: { sin: '-1',    cos: '0',     tan: '∞',     csc: '-1',    sec: '∞',     cot: '0' },
+  300: { sin: '-√3/2', cos: '1/2',   tan: '-√3',   csc: '-2/√3', sec: '2',     cot: '-1/√3' },
+  315: { sin: '-1/√2', cos: '1/√2',  tan: '-1',    csc: '-√2',   sec: '√2',    cot: '-1' },
+  330: { sin: '-1/2',  cos: '√3/2',  tan: '-1/√3', csc: '-2',    sec: '2/√3',  cot: '-√3' }
+};
+
+function gcd(a, b) {
+  a = Math.abs(Math.round(a));
+  b = Math.abs(Math.round(b));
+  while (b) { [a, b] = [b, a % b]; }
+  return a;
+}
+
+function calculateTrig() {
+  const deg = Number($('trig-deg').value);
+  if (isNaN(deg)) return;
+
+  const norm = ((deg % 360) + 360) % 360;
+  const rad = (deg * Math.PI) / 180;
+
+  // Radian fraction display if integer degree
+  let radStr = rad.toFixed(4);
+  if (Number.isInteger(deg) && deg !== 0) {
+    const g = gcd(deg, 180);
+    const num = deg / g;
+    const den = 180 / g;
+    const piFrac = `${num === 1 ? '' : num === -1 ? '-' : num}π${den === 1 ? '' : '/' + den}`;
+    radStr = `${piFrac} (${rad.toFixed(4)})`;
+  } else if (deg === 0) {
+    radStr = '0 (0.0000)';
+  }
+  $('trig-rad').textContent = radStr;
+
+  // Quadrant determination
+  let quad = '';
+  if (norm === 0 || norm === 90 || norm === 180 || norm === 270) quad = 'अक्ष पर (Axis)';
+  else if (norm > 0 && norm < 90) quad = 'प्रथम (I) — सभी धनात्मक';
+  else if (norm > 90 && norm < 180) quad = 'द्वितीय (II) — sin, cosec +';
+  else if (norm > 180 && norm < 270) quad = 'तृतीय (III) — tan, cot +';
+  else quad = 'चतुर्थ (IV) — cos, sec +';
+  $('trig-quad').textContent = quad;
+
+  const sinV = Math.sin(rad);
+  const cosV = Math.cos(rad);
+  const eps = 1e-10;
+
+  const clean = v => (Math.abs(v) < eps ? 0 : Number(v.toFixed(4)));
+  const sDec = clean(sinV);
+  const cDec = clean(cosV);
+  const tDec = Math.abs(cosV) < eps ? '∞ (अपरिभाषित)' : clean(sinV / cosV);
+  const cscDec = Math.abs(sinV) < eps ? '∞ (अपरिभाषित)' : clean(1 / sinV);
+  const secDec = Math.abs(cosV) < eps ? '∞ (अपरिभाषित)' : clean(1 / cosV);
+  const cotDec = Math.abs(sinV) < eps ? '∞ (अपरिभाषित)' : clean(cosV / sinV);
+
+  const exact = EXACT_TRIG_MAP[norm] || {
+    sin: sDec, cos: cDec, tan: tDec, csc: cscDec, sec: secDec, cot: cotDec
+  };
+
+  const rows = [
+    ['sin θ', exact.sin, sDec],
+    ['cos θ', exact.cos, cDec],
+    ['tan θ', exact.tan, tDec],
+    ['cosec θ', exact.csc, cscDec],
+    ['sec θ', exact.sec, secDec],
+    ['cot θ', exact.cot, cotDec]
+  ];
+
+  $('trig-results-body').innerHTML = rows.map(r => `
+    <tr>
+      <td><strong>${r[0]}</strong></td>
+      <td class="highlight-val">${r[1]}</td>
+      <td class="green-val">${r[2]}</td>
+    </tr>
+  `).join('');
+}
+
+$('trig-calc').addEventListener('click', calculateTrig);
+$('trig-deg').addEventListener('keydown', e => { if (e.key === 'Enter') calculateTrig(); });
+document.querySelectorAll('.trig-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $('trig-deg').value = btn.dataset.deg;
+    calculateTrig();
+  });
+});
+calculateTrig();
+
+// =========================================================
+// MODULE 4: TABLES 1-20, SQUARES 1-30, CUBES 1-30
+// =========================================================
+// Sub-tabs switching
+document.querySelectorAll('#tab-tables .subtab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#tab-tables .subtab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#tab-tables .sub-panel').forEach(p => p.style.display = 'none');
+    btn.classList.add('active');
+    $(btn.dataset.sub).style.display = 'block';
+  });
+});
+
+// 1-20 Pahada Builder
+let selectedTable = 12;
+let showAllTables = false;
+
+function renderPahadaSelector() {
+  let html = '';
+  for (let i = 1; i <= 20; i++) {
+    html += `<button class="num-pill ${!showAllTables && selectedTable === i ? 'active' : ''}" data-t="${i}">${i}</button>`;
+  }
+  $('pahada-selector').innerHTML = html;
+  $('pahada-selector').querySelectorAll('.num-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      showAllTables = false;
+      $('toggle-all-tables').textContent = 'सभी 1–20 पहाड़े एक साथ देखें';
+      selectedTable = Number(btn.dataset.t);
+      renderPahadaSelector();
+      renderPahadaDisplay();
+    });
+  });
+}
+
+function buildSinglePahadaCard(n) {
+  let rows = '';
+  for (let i = 1; i <= 10; i++) {
+    rows += `<div class="pahada-row"><span>${n} × ${i}</span><span>= ${n * i}</span></div>`;
+  }
+  return `<div class="pahada-box"><h4>${n} का पहाड़ा</h4>${rows}</div>`;
+}
+
+function renderPahadaDisplay() {
+  if (showAllTables) {
+    let allHtml = '<div class="table-card-grid">';
+    for (let i = 1; i <= 20; i++) allHtml += buildSinglePahadaCard(i);
+    allHtml += '</div>';
+    $('pahada-display').innerHTML = allHtml;
+  } else {
+    $('pahada-display').innerHTML = `<div style="max-width:380px;margin:0 auto;">${buildSinglePahadaCard(selectedTable)}</div>`;
+  }
+}
+
+$('toggle-all-tables').addEventListener('click', () => {
+  showAllTables = !showAllTables;
+  $('toggle-all-tables').textContent = showAllTables ? 'केवल एक पहाड़ा देखें' : 'सभी 1–20 पहाड़े एक साथ देखें';
+  renderPahadaSelector();
+  renderPahadaDisplay();
+});
+
+renderPahadaSelector();
+renderPahadaDisplay();
+
+// 1-30 Squares Table
+function renderSquaresTable(filter = '') {
+  const q = filter.trim();
+  let html = '';
+  for (let i = 1; i <= 30; i++) {
+    const sq = i * i;
+    const sqrtApprox = Number.isInteger(Math.sqrt(i)) ? Math.sqrt(i) : Math.sqrt(i).toFixed(4);
+    if (q && !String(i).includes(q) && !String(sq).includes(q)) continue;
+    html += `
+      <tr>
+        <td><strong>${i}</strong></td>
+        <td class="highlight-val">${sq}</td>
+        <td class="green-val">√${sq} = ${i}</td>
+        <td>√${i} = ${sqrtApprox}</td>
+      </tr>
+    `;
+  }
+  $('sq-table-body').innerHTML = html || '<tr><td colspan="4">कोई परिणाम नहीं मिला।</td></tr>';
+}
+$('sq-search').addEventListener('input', e => renderSquaresTable(e.target.value));
+renderSquaresTable();
+
+// 1-30 Cubes Table
+function renderCubesTable(filter = '') {
+  const q = filter.trim();
+  let html = '';
+  for (let i = 1; i <= 30; i++) {
+    const cb = i * i * i;
+    const cbrtApprox = Number.isInteger(Math.cbrt(i)) ? Math.cbrt(i) : Math.cbrt(i).toFixed(4);
+    if (q && !String(i).includes(q) && !String(cb).includes(q)) continue;
+    html += `
+      <tr>
+        <td><strong>${i}</strong></td>
+        <td class="highlight-val">${cb.toLocaleString('en-IN')}</td>
+        <td class="green-val">∛${cb.toLocaleString('en-IN')} = ${i}</td>
+        <td>∛${i} = ${cbrtApprox}</td>
+      </tr>
+    `;
+  }
+  $('cb-table-body').innerHTML = html || '<tr><td colspan="4">कोई परिणाम नहीं मिला।</td></tr>';
+}
+$('cb-search').addEventListener('input', e => renderCubesTable(e.target.value));
+renderCubesTable();
+
+// =========================================================
+// MODULE 5: IMPORTANT FORMULAS (महत्वपूर्ण सूत्र)
+// =========================================================
+const FORMULAS_DATA = [
+  { cat: 'बीजगणित', title: 'दो पदों के योग का वर्ग', math: '(a + b)² = a² + 2ab + b²', note: 'Algebra Identity' },
+  { cat: 'बीजगणित', title: 'दो पदों के अंतर का वर्ग', math: '(a - b)² = a² - 2ab + b²', note: 'Algebra Identity' },
+  { cat: 'बीजगणित', title: 'वर्गों का अंतर', math: 'a² - b² = (a + b)(a - b)', note: 'गुणनखंड सूत्र' },
+  { cat: 'बीजगणित', title: 'दो पदों के योग का घन', math: '(a + b)³ = a³ + b³ + 3ab(a + b)', note: 'घन सर्वसमिका' },
+  { cat: 'बीजगणित', title: 'दो पदों के अंतर का घन', math: '(a - b)³ = a³ - b³ - 3ab(a - b)', note: 'घन सर्वसमिका' },
+  { cat: 'बीजगणित', title: 'घनों का योग व अंतर', math: 'a³ + b³ = (a + b)(a² - ab + b²)', note: 'a³ - b³ = (a - b)(a² + ab + b²)' },
+  { cat: 'बीजगणित', title: 'द्विघात समीकरण सूत्र (श्रीधराचार्य)', math: 'x = [-b ± √(b² - 4ac)] / 2a', note: 'ax² + bx + c = 0 के मूल' },
+
+  { cat: 'क्षेत्रमिति', title: 'वृत्त (Circle) का क्षेत्रफल व परिधि', math: 'क्षेत्रफल = πr²  |  परिधि = 2πr', note: 'π ≈ 22/7 या 3.1416' },
+  { cat: 'क्षेत्रमिति', title: 'वर्ग (Square) का क्षेत्रफल व परिमाप', math: 'क्षेत्रफल = भुजा²  |  परिमाप = 4 × भुजा', note: 'विकर्ण = √2 × भुजा' },
+  { cat: 'क्षेत्रमिति', title: 'आयत (Rectangle) का क्षेत्रफल व परिमाप', math: 'क्षेत्रफल = लंबाई × चौड़ाई  |  परिमाप = 2(l + b)', note: 'विकर्ण = √(l² + b²)' },
+  { cat: 'क्षेत्रमिति', title: 'त्रिभुज (Triangle) का क्षेत्रफल', math: 'क्षेत्रफल = ½ × आधार × ऊँचाई', note: 'हीरोन सूत्र: √[s(s-a)(s-b)(s-c)]' },
+  { cat: 'क्षेत्रमिति', title: 'बेलन (Cylinder) का आयतन व वक्रपृष्ठ', math: 'आयतन = πr²h  |  वक्रपृष्ठ = 2πrh', note: 'संपूर्ण पृष्ठ = 2πr(r + h)' },
+  { cat: 'क्षेत्रमिति', title: 'शंकु (Cone) का आयतन व वक्रपृष्ठ', math: 'आयतन = ⅓πr²h  |  वक्रपृष्ठ = πrl', note: 'तिर्यक ऊँचाई l = √(r² + h²)' },
+  { cat: 'क्षेत्रमिति', title: 'गोला (Sphere) का आयतन व पृष्ठ', math: 'आयतन = (4/3)πr³  |  पृष्ठ = 4πr²', note: 'अर्धगोला आयतन = (2/3)πr³' },
+  { cat: 'क्षेत्रमिति', title: 'घन (Cube) व घनाभ (Cuboid)', math: 'घन आयतन = a³  |  घनाभ आयतन = l × b × h', note: 'घन संपूर्ण पृष्ठ = 6a²' },
+
+  { cat: 'त्रिकोणमिति', title: 'पाइथागोरस प्रमेय (समकोण त्रिभुज)', math: 'कर्ण² = लंब² + आधार²', note: 'H² = P² + B²' },
+  { cat: 'त्रिकोणमिति', title: 'मुख्य त्रिकोणमितीय सर्वसमिका 1', math: 'sin²θ + cos²θ = 1', note: 'sin²θ = 1 - cos²θ' },
+  { cat: 'त्रिकोणमिति', title: 'त्रिकोणमितीय सर्वसमिका 2 व 3', math: '1 + tan²θ = sec²θ  |  1 + cot²θ = cosec²θ', note: 'महत्वपूर्ण Identities' },
+  { cat: 'त्रिकोणमिति', title: 'पूरक कोण (Complementary Angles)', math: 'sin(90° - θ) = cos θ  |  tan(90° - θ) = cot θ', note: 'sec(90° - θ) = cosec θ' },
+
+  { cat: 'प्रतिशत व ब्याज', title: 'लाभ और हानि प्रतिशत', math: 'लाभ% = (लाभ / क्रय मूल्य) × 100', note: 'हानि% = (हानि / क्रय मूल्य) × 100' },
+  { cat: 'प्रतिशत व ब्याज', title: 'साधारण ब्याज (Simple Interest)', math: 'SI = (मूलधन × दर × समय) / 100', note: 'मिश्रधन = मूलधन + ब्याज' },
+  { cat: 'प्रतिशत व ब्याज', title: 'चक्रवृद्धि मिश्रधन (Compound Interest)', math: 'A = P(1 + R/100)ⁿ', note: 'चक्रवृद्धि ब्याज CI = A - P' },
+
+  { cat: 'औसत व चाल', title: 'औसत (Average)', math: 'औसत = सभी राशियों का योग / राशियों की कुल संख्या', note: 'प्रथम n प्राकृत संख्याओं का योग = n(n+1)/2' },
+  { cat: 'औसत व चाल', title: 'चाल, दूरी और समय', math: 'चाल = दूरी / समय  |  दूरी = चाल × समय', note: 'km/h को m/s में बदलने हेतु 5/18 से गुणा करें' }
+];
+
+let activeFormulaCat = 'all';
+
+function copyFormulaText(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast('✓ सूत्र क्लिपबोर्ड पर कॉपी हो गया!');
+  } catch (e) {
+    showToast('कॉपी करने में समस्या हुई।');
+  }
+  document.body.removeChild(ta);
+}
+
+function renderFormulas() {
+  const q = $('formula-search').value.trim().toLowerCase();
+  const filtered = FORMULAS_DATA.filter(f => {
+    const matchCat = activeFormulaCat === 'all' || f.cat === activeFormulaCat;
+    const matchText = !q || f.title.toLowerCase().includes(q) || f.math.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q) || f.note.toLowerCase().includes(q);
+    return matchCat && matchText;
+  });
+
+  if (!filtered.length) {
+    $('formula-list').innerHTML = '<div class="info-box">इस खोज से मिलता-जुलता कोई सूत्र नहीं मिला।</div>';
+    return;
+  }
+
+  $('formula-list').innerHTML = filtered.map((f, idx) => `
+    <div class="f-card">
+      <div>
+        <div class="f-cat">${f.cat}</div>
+        <div class="f-title">${f.title}</div>
+      </div>
+      <div class="f-math">${f.math}</div>
+      <div class="f-foot">
+        <span class="f-note">${f.note}</span>
+        <button class="btn secondary sm copy-f-btn" data-math="${f.math.replace(/"/g, '&quot;')}">कॉपी करें</button>
+      </div>
+    </div>
+  `).join('');
+
+  $('formula-list').querySelectorAll('.copy-f-btn').forEach(btn => {
+    btn.addEventListener('click', () => copyFormulaText(btn.dataset.math));
+  });
+}
+
+document.querySelectorAll('#formula-cats .subtab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#formula-cats .subtab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFormulaCat = btn.dataset.cat;
+    renderFormulas();
+  });
+});
+$('formula-search').addEventListener('input', renderFormulas);
+renderFormulas();
+
+// =========================================================
+// MODULE 6A: LCM & HCF CALCULATOR
+// =========================================================
+function lcmTwo(a, b) {
+  return (a * b) / gcd(a, b);
+}
+
+function calculateLcmHcf() {
+  $('lcm-error').textContent = '';
+  const n1 = Number($('lcm-n1').value);
+  const n2 = Number($('lcm-n2').value);
+  const raw3 = $('lcm-n3').value.trim();
+  const nums = [n1, n2];
+  if (raw3 !== '') nums.push(Number(raw3));
+
+  if (nums.some(x => !Number.isInteger(x) || x < 1 || x > 100000)) {
+    $('lcm-error').textContent = 'कृपया 1 से 1,00,000 के बीच धनात्मक पूर्ण संख्याएँ लिखें।';
+    return;
+  }
+
+  const hcfVal = nums.reduce((acc, val) => gcd(acc, val));
+  const lcmVal = nums.reduce((acc, val) => lcmTwo(acc, val));
+
+  $('hcf-res').textContent = hcfVal.toLocaleString('en-IN');
+  $('lcm-res').textContent = lcmVal.toLocaleString('en-IN');
+
+  const lines = nums.map(num => {
+    if (num === 1) return `• <strong>1</strong> = 1`;
+    return `• <strong>${num}</strong> = ${getPrimeFactorsList(num).join(' × ')}`;
+  }).join('<br>');
+
+  $('lcm-steps').innerHTML = `
+    ${lines}
+    <div style="margin-top:8px;padding-top:8px;border-top:1px solid #263954;">
+      <strong>म.स. (HCF):</strong> उभयनिष्ठ (Common) गुणनखंडों का गुणनफल = <span style="color:var(--green);font-weight:700;">${hcfVal}</span><br>
+      <strong>ल.स. (LCM):</strong> सभी गुणनखंडों की अधिकतम घातों का गुणनफल = <span style="color:var(--gold);font-weight:700;">${lcmVal}</span>
+    </div>
+  `;
+}
+
+$('lcm-calc').addEventListener('click', calculateLcmHcf);
+calculateLcmHcf();
+
+// =========================================================
+// MODULE 6B: INTERACTIVE PRACTICE QUIZ
+// =========================================================
+let quizCorrectCount = 0;
+let quizTotalCount = 0;
+let quizAnswered = false;
+
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function shuffle(arr) {
+  return arr.sort(() => Math.random() - 0.5);
+}
+
+function generateQuizQuestion() {
+  quizAnswered = false;
+  $('quiz-feedback').style.display = 'none';
+  const type = randInt(1, 5);
+  let question = '', correct = '', explanation = '', options = new Set();
+
+  if (type === 1) {
+    // Square 1-30
+    const n = randInt(11, 30);
+    const ans = n * n;
+    question = `${n} का वर्ग (${n}²) क्या होता है?`;
+    correct = String(ans);
+    explanation = `${n} × ${n} = ${ans} होता है।`;
+    options.add(correct);
+    while (options.size < 4) {
+      const fake = ans + randInt(-4, 4) * 10 + randInt(-3, 3);
+      if (fake > 0 && String(fake) !== correct) options.add(String(fake));
+    }
+  } else if (type === 2) {
+    // Cube 1-20
+    const n = randInt(6, 20);
+    const ans = n * n * n;
+    question = `${n} का घन (${n}³) कितना होता है?`;
+    correct = String(ans);
+    explanation = `${n} × ${n} × ${n} = ${ans} होता है।`;
+    options.add(correct);
+    while (options.size < 4) {
+      const fake = ans + randInt(-3, 3) * 100 + randInt(-9, 9);
+      if (fake > 0 && String(fake) !== correct) options.add(String(fake));
+    }
+  } else if (type === 3) {
+    // Multiplication table 12-20
+    const a = randInt(12, 20);
+    const b = randInt(6, 9);
+    const ans = a * b;
+    question = `${a} × ${b} का मान कितना होगा?`;
+    correct = String(ans);
+    explanation = `${a} के पहाड़े में ${a} × ${b} = ${ans} होता है।`;
+    options.add(correct);
+    while (options.size < 4) {
+      const fake = ans + randInt(-15, 15);
+      if (fake > 0 && String(fake) !== correct) options.add(String(fake));
+    }
+  } else if (type === 4) {
+    // Trigonometry value
+    const trigBank = [
+      { q: 'sin 30° का मान क्या होता है?', a: '1/2', exp: 'मानक सारणी के अनुसार sin 30° = 1/2 होता है।', opts: ['1/2', '√3/2', '1/√2', '0'] },
+      { q: 'cos 60° का मान क्या होता है?', a: '1/2', exp: 'cos 60° = sin 30° = 1/2 होता है।', opts: ['1/2', '√3/2', '1', '√3'] },
+      { q: 'tan 45° का मान कितना होता है?', a: '1', exp: 'sin 45° और cos 45° दोनों 1/√2 हैं, इसलिए tan 45° = 1 होता है।', opts: ['1', '0', '√3', '1/√3'] },
+      { q: 'sin 60° का सटीक मान क्या है?', a: '√3/2', exp: 'sin 60° = √3/2 होता है।', opts: ['√3/2', '1/2', '1/√2', '2/√3'] },
+      { q: 'tan 60° का मान क्या होता है?', a: '√3', exp: 'tan 60° = sin 60° / cos 60° = √3 होता है।', opts: ['√3', '1/√3', '1', '∞'] }
+    ];
+    const item = trigBank[randInt(0, trigBank.length - 1)];
+    question = item.q;
+    correct = item.a;
+    explanation = item.exp;
+    item.opts.forEach(o => options.add(o));
+  } else {
+    // Square root or Cube root
+    const n = randInt(8, 25);
+    const sq = n * n;
+    question = `√${sq} (वर्गमूल) का मान क्या होगा?`;
+    correct = String(n);
+    explanation = `चूँकि ${n} × ${n} = ${sq}, इसलिए √${sq} = ${n} होगा।`;
+    options.add(correct);
+    while (options.size < 4) {
+      const fake = n + randInt(-5, 5);
+      if (fake > 1 && String(fake) !== correct) options.add(String(fake));
+    }
+  }
+
+  $('quiz-question').textContent = question;
+  const optArray = shuffle([...options]);
+  $('quiz-options').innerHTML = optArray.map(opt =>
+    `<button class="quiz-opt" data-val="${opt}">${opt}</button>`
+  ).join('');
+
+  $('quiz-options').querySelectorAll('.quiz-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      quizTotalCount++;
+      const chosen = btn.dataset.val;
+      const isRight = chosen === correct;
+      if (isRight) {
+        quizCorrectCount++;
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+        $('quiz-options').querySelectorAll('.quiz-opt').forEach(b => {
+          if (b.dataset.val === correct) b.classList.add('correct');
+        });
+      }
+      $('quiz-score').textContent = `स्कोर: ${quizCorrectCount} / ${quizTotalCount}`;
+      const fb = $('quiz-feedback');
+      fb.style.display = 'block';
+      fb.innerHTML = `${isRight ? '<span class="badge green">✓ सही उत्तर!</span>' : '<span class="badge gold">✕ गलत उत्तर</span>'} <span style="margin-left:6px;">${explanation}</span>`;
+    });
+  });
+}
+
+$('quiz-next').addEventListener('click', generateQuizQuestion);
+generateQuizQuestion();
+</script>
+</body>
+</html>
